@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
   <header class="site-header">
@@ -40,7 +41,7 @@
       <div class="container">
         <div class="hero-content">
           <span class="eyebrow">Paints &amp; painting expertise</span>
-          <h1>Bringing <em>Colours</em> to Life.</h1>
+          <h1><span class="hero-word">Bringing</span> <em class="hero-word">Colours</em> <span class="hero-word">to</span> <span class="hero-word">Life.</span></h1>
           <p class="hero-copy">Discover quality paint products and professional painting solutions designed to give every space a beautiful, lasting impression.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="products.html">Explore Our Products <span aria-hidden="true">→</span></a>
@@ -152,8 +153,18 @@
           <span class="eyebrow">Colour inspiration</span>
           <h2>Find the mood that feels like you.</h2>
         </div>
-        <div class="palette-row" aria-label="Colour inspiration palette">
-          <div class="palette"><strong>Sunrise Orange</strong></div><div class="palette"><strong>Royal Blue</strong></div><div class="palette"><strong>Deep Navy</strong></div><div class="palette"><strong>Warm Stone</strong></div><div class="palette"><strong>Sage Mist</strong></div>
+        <p class="palette-disclaimer">Illustrative colour inspirations, not official Globo Paints colour names or product codes.</p>
+        <div class="palette-experience">
+          <div class="palette-preview" aria-live="polite">
+            <div class="palette-preview-content"><strong id="selectedPaletteName">Sunrise Orange</strong><span>Illustrative colour inspiration</span></div>
+          </div>
+          <div class="palette-row" role="group" aria-label="Illustrative colour inspiration swatches">
+            <button class="palette" type="button" data-name="Sunrise Orange" data-color="#f47b20" aria-pressed="true" style="--swatch-colour:#f47b20"><span class="palette-swatch" aria-hidden="true"></span><strong>Sunrise Orange</strong></button>
+            <button class="palette" type="button" data-name="Royal Blue" data-color="#1769aa" aria-pressed="false" style="--swatch-colour:#1769aa"><span class="palette-swatch" aria-hidden="true"></span><strong>Royal Blue</strong></button>
+            <button class="palette" type="button" data-name="Deep Navy" data-color="#10243a" aria-pressed="false" style="--swatch-colour:#10243a"><span class="palette-swatch" aria-hidden="true"></span><strong>Deep Navy</strong></button>
+            <button class="palette" type="button" data-name="Warm Stone" data-color="#b5a38b" aria-pressed="false" style="--swatch-colour:#b5a38b"><span class="palette-swatch" aria-hidden="true"></span><strong>Warm Stone</strong></button>
+            <button class="palette" type="button" data-name="Sage Mist" data-color="#9eae93" aria-pressed="false" style="--swatch-colour:#9eae93"><span class="palette-swatch" aria-hidden="true"></span><strong>Sage Mist</strong></button>
+          </div>
         </div>
       </div>
     </section>
@@ -179,6 +190,8 @@
   </footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
