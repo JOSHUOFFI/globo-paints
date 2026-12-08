@@ -8,6 +8,7 @@
   const modalImage = document.getElementById("modalImage");
   const modalWhatsApp = document.getElementById("modalWhatsApp");
   let lastTrigger = null;
+  let closeTimer = 0;
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -23,15 +24,21 @@
 
   const closeModal = () => {
     if (!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
+    modal.classList.add("closing");
     document.body.classList.remove("menu-open");
     if (lastTrigger) lastTrigger.focus();
+    modal.setAttribute("aria-hidden", "true");
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      modal.classList.remove("open", "closing");
+    }, 240);
   };
 
   document.querySelectorAll(".product-open").forEach((button) => {
     button.addEventListener("click", () => {
       const card = button.closest(".catalogue-card");
+      window.clearTimeout(closeTimer);
+      modal.classList.remove("closing");
       lastTrigger = button;
       const name = card.dataset.name;
       modalTitle.textContent = name;

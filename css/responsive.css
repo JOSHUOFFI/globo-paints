@@ -85,7 +85,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
-  *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+  *,*::before,*::after { transition-duration:.01ms !important; }
 }
 
 /* Phase 2: additional responsive and accessibility refinements */
@@ -97,9 +97,6 @@
   .gallery-grid { column-gap:12px; }
   .modal.open { align-items:flex-start; overflow-y:auto; }
   .modal-panel { margin:auto 0; }
-  .palette-experience { grid-template-columns:1fr; }
-  .palette-row { height:auto; }
-  .palette-preview { min-height:250px; }
 }
 
 @media (max-width:600px) {
@@ -126,7 +123,4 @@
   .lightbox-counter { bottom:72px; }
   .back-to-top { right:14px; bottom:14px; width:44px; height:44px; }
   .cta-band-inner { padding-inline:0; }
-  .palette-row { grid-template-columns:1fr 1fr; height:auto; }
-  .palette { height:auto; min-height:54px; }
-  .palette:last-child { grid-column:auto; }
 }

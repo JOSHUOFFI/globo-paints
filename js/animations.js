@@ -1,97 +1,80 @@
-(function () {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const groups = [
-    { selector: ".section-heading, .copy-block, .contact-details, .contact-form", type: "fade-up" },
-    { selector: ".image-composition .main-image, .activity-strip img, .page-hero img", type: "image-reveal" },
-    { selector: ".product-card, .service-card, .service-detail, .process-step, .value-card, .reason, .project-card, .gallery-item, .mission-card", type: "fade-up", stagger: true }
-  ];
+﻿(function () {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealSelector = [
+    ".section-heading",
+    ".copy-block",
+    ".image-composition",
+    ".product-card",
+    ".service-card",
+    ".reason",
+    ".project-card",
+    ".value-card",
+    ".mission-card",
+    ".activity-strip img",
+    ".service-detail",
+    ".process-step",
+    ".contact-details",
+    ".contact-form",
+    ".gallery-item",
+    "[data-reveal]"
+  ].join(", ");
+  const revealTargets = Array.from(document.querySelectorAll(revealSelector));
+  const imageRevealTargets = new Set(document.querySelectorAll(
+    ".image-composition img.main-image, .activity-strip img, .service-detail img, .gallery-item img"
+  ));
+  const uniqueTargets = Array.from(new Set(revealTargets.concat(Array.from(imageRevealTargets))));
 
-  const prepareAnimations = () => {
-    if (!("IntersectionObserver" in window) || reduceMotion.matches) return;
-
-    const targets = [];
-    groups.forEach((group) => {
-      document.querySelectorAll(group.selector).forEach((element, index) => {
-        element.dataset.animate = group.type;
-        if (group.stagger) element.style.setProperty("--motion-delay", Math.min(index % 5, 4) * 70 + "ms");
-        targets.push(element);
-      });
-    });
-
-    document.body.classList.add("motion-ready");
-    const observer = new IntersectionObserver((entries, instance) => {
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("motion-visible");
-          instance.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: 0.14, rootMargin: "0px 0px -36px" });
 
-    targets.forEach((element) => observer.observe(element));
-  };
-
-  const prepareHero = () => {
-    const hero = document.querySelector(".hero");
-    if (!hero || reduceMotion.matches) return;
-    hero.classList.add("hero-motion-ready");
-
-    const finePointer = window.matchMedia("(pointer: fine)");
-    if (!finePointer.matches) return;
-
-    let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    const render = () => {
-      hero.style.setProperty("--hero-pointer-x", pointerX.toFixed(2) + "px");
-      hero.style.setProperty("--hero-pointer-y", pointerY.toFixed(2) + "px");
-      frame = 0;
-    };
-
-    hero.addEventListener("pointermove", (event) => {
-      const bounds = hero.getBoundingClientRect();
-      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * -10;
-      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
-      if (!frame) frame = window.requestAnimationFrame(render);
-    }, { passive: true });
-
-    hero.addEventListener("pointerleave", () => {
-      pointerX = 0;
-      pointerY = 0;
-      if (!frame) frame = window.requestAnimationFrame(render);
-    }, { passive: true });
-  };
-
-  const prepareMagneticButtons = () => {
-    if (reduceMotion.matches || !window.matchMedia("(pointer: fine)").matches) return;
-    document.querySelectorAll(".btn-primary, .btn-outline").forEach((button) => {
-      button.classList.add("magnetic");
-      let frame = 0;
-      let x = 0;
-      let y = 0;
-
-      const update = () => {
-        button.style.setProperty("--mag-x", x.toFixed(1) + "px");
-        button.style.setProperty("--mag-y", y.toFixed(1) + "px");
-        frame = 0;
-      };
-
-      button.addEventListener("pointermove", (event) => {
-        const bounds = button.getBoundingClientRect();
-        x = (event.clientX - bounds.left - bounds.width / 2) * 0.08;
-        y = (event.clientY - bounds.top - bounds.height / 2) * 0.08;
-        if (!frame) frame = window.requestAnimationFrame(update);
-      }, { passive: true });
-
-      button.addEventListener("pointerleave", () => {
-        x = 0;
-        y = 0;
-        if (!frame) frame = window.requestAnimationFrame(update);
-      }, { passive: true });
+    uniqueTargets.forEach((element) => {
+      if (imageRevealTargets.has(element)) {
+        element.classList.add("motion-image");
+      } else {
+        const animation = element.dataset.reveal || "fade-up";
+        element.classList.add("motion-reveal", "motion-" + animation);
+      }
+      observer.observe(element);
     });
-  };
 
-  prepareAnimations();
-  prepareHero();
-  prepareMagneticButtons();
+    document.documentElement.classList.add("motion-ready");
+  } else {
+    uniqueTargets.forEach((element) => element.classList.add("is-visible"));
+  }
+
+  [".product-grid", ".catalogue-grid", ".project-grid", ".gallery-grid", ".service-grid", ".process-grid", ".reasons-grid", ".values-grid", ".activity-strip"].forEach((selector) => {
+    document.querySelectorAll(selector).forEach((group) => {
+      Array.from(group.children).forEach((child, index) => {
+        child.style.setProperty("--motion-delay", Math.min(index, 5) * 70 + "ms");
+      });
+    });
+  });
+
+  const parallaxElements = Array.from(document.querySelectorAll("[data-parallax]"));
+  if (parallaxElements.length && !reducedMotion.matches && window.matchMedia("(min-width: 768px)").matches) {
+    let frame = 0;
+    const updateParallax = () => {
+      frame = 0;
+      const viewportHeight = window.innerHeight || 1;
+      parallaxElements.forEach((element) => {
+        const bounds = element.getBoundingClientRect();
+        if (bounds.bottom < 0 || bounds.top > viewportHeight) return;
+        const strength = Number(element.dataset.parallax) || 0.04;
+        const offset = (bounds.top + bounds.height / 2 - viewportHeight / 2) * strength;
+        element.style.setProperty("--parallax-y", Math.max(-28, Math.min(28, offset)) + "px");
+      });
+    };
+    const requestParallaxUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateParallax);
+    };
+    window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+    window.addEventListener("resize", requestParallaxUpdate, { passive: true });
+    updateParallax();
+  }
 })();

@@ -37,15 +37,16 @@
 
   <main>
     <section class="hero">
-      <div class="hero-media"><img src="assets/images/globo-01.jpg" alt="Modern luxury living room with professionally finished walls"></div>
+      <div class="hero-media" data-parallax="0.035"><img src="assets/images/globo-01.jpg" alt="Modern luxury living room with professionally finished walls" fetchpriority="high" decoding="async"></div>
+      <span class="hero-paint" aria-hidden="true"></span>
       <div class="container">
         <div class="hero-content">
           <span class="eyebrow">Paints &amp; painting expertise</span>
-          <h1><span class="hero-word">Bringing</span> <em class="hero-word">Colours</em> <span class="hero-word">to</span> <span class="hero-word">Life.</span></h1>
+          <h1><span class="hero-line">Bringing <em>Colours</em></span><span class="hero-line">to Life.</span></h1>
           <p class="hero-copy">Discover quality paint products and professional painting solutions designed to give every space a beautiful, lasting impression.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="products.html">Explore Our Products <span aria-hidden="true">→</span></a>
-            <a class="btn btn-white" href="services.html">Discover Our Services</a>
+            <a class="btn btn-primary" data-magnetic href="products.html">Explore Our Products <span aria-hidden="true">→</span></a>
+            <a class="btn btn-white" data-magnetic href="services.html">Discover Our Services</a>
           </div>
         </div>
       </div>
@@ -54,12 +55,12 @@
 
     <section class="section">
       <div class="container two-column">
-        <div class="image-composition">
+        <div class="image-composition" data-reveal="slide-right">
           <img class="main-image" src="assets/images/globo-02.jpg" alt="Elegant modern interior finished in warm neutral colours">
           <img class="floating-image" src="assets/images/globo-11.jpg" alt="Paint containers arranged for a colour project">
           <span class="color-chip" aria-hidden="true"></span>
         </div>
-        <div class="copy-block">
+        <div class="copy-block" data-reveal="slide-left">
           <span class="eyebrow">About Globo Paints</span>
           <h2>Colour, craft and confidence for every surface.</h2>
           <p>Globo Paints brings together paint production and professional painting expertise to help homes and businesses create spaces that feel considered, welcoming and built to last.</p>
@@ -152,19 +153,18 @@
         <div class="section-heading center">
           <span class="eyebrow">Colour inspiration</span>
           <h2>Find the mood that feels like you.</h2>
+          <p>Illustrative colour inspirations only; these are not official Globo Paints colour names or product codes.</p>
         </div>
-        <p class="palette-disclaimer">Illustrative colour inspirations, not official Globo Paints colour names or product codes.</p>
-        <div class="palette-experience">
-          <div class="palette-preview" aria-live="polite">
-            <div class="palette-preview-content"><strong id="selectedPaletteName">Sunrise Orange</strong><span>Illustrative colour inspiration</span></div>
+        <div class="palette-row palette-showcase" aria-label="Illustrative colour inspiration selector">
+          <div class="palette-preview" aria-hidden="true"><span class="palette-current">Illustrative Orange</span></div>
+          <div class="palette-controls" role="group" aria-label="Choose an illustrative colour">
+            <button class="palette-swatch active" type="button" data-color="#f47b20" data-name="Illustrative Orange" aria-pressed="true"><span class="palette-dot" style="--swatch-color:#f47b20"></span><span>Orange</span></button>
+            <button class="palette-swatch" type="button" data-color="#1769aa" data-name="Illustrative Blue" aria-pressed="false"><span class="palette-dot" style="--swatch-color:#1769aa"></span><span>Blue</span></button>
+            <button class="palette-swatch" type="button" data-color="#10243a" data-name="Illustrative Navy" aria-pressed="false"><span class="palette-dot" style="--swatch-color:#10243a"></span><span>Navy</span></button>
+            <button class="palette-swatch" type="button" data-color="#b5a38b" data-name="Illustrative Stone" aria-pressed="false"><span class="palette-dot" style="--swatch-color:#b5a38b"></span><span>Stone</span></button>
+            <button class="palette-swatch" type="button" data-color="#9eae93" data-name="Illustrative Sage" aria-pressed="false"><span class="palette-dot" style="--swatch-color:#9eae93"></span><span>Sage</span></button>
           </div>
-          <div class="palette-row" role="group" aria-label="Illustrative colour inspiration swatches">
-            <button class="palette" type="button" data-name="Sunrise Orange" data-color="#f47b20" aria-pressed="true" style="--swatch-colour:#f47b20"><span class="palette-swatch" aria-hidden="true"></span><strong>Sunrise Orange</strong></button>
-            <button class="palette" type="button" data-name="Royal Blue" data-color="#1769aa" aria-pressed="false" style="--swatch-colour:#1769aa"><span class="palette-swatch" aria-hidden="true"></span><strong>Royal Blue</strong></button>
-            <button class="palette" type="button" data-name="Deep Navy" data-color="#10243a" aria-pressed="false" style="--swatch-colour:#10243a"><span class="palette-swatch" aria-hidden="true"></span><strong>Deep Navy</strong></button>
-            <button class="palette" type="button" data-name="Warm Stone" data-color="#b5a38b" aria-pressed="false" style="--swatch-colour:#b5a38b"><span class="palette-swatch" aria-hidden="true"></span><strong>Warm Stone</strong></button>
-            <button class="palette" type="button" data-name="Sage Mist" data-color="#9eae93" aria-pressed="false" style="--swatch-colour:#9eae93"><span class="palette-swatch" aria-hidden="true"></span><strong>Sage Mist</strong></button>
-          </div>
+          <span class="visually-hidden palette-current-label" aria-live="polite"></span>
         </div>
       </div>
     </section>
@@ -172,7 +172,7 @@
     <section class="cta-band">
       <div class="container cta-band-inner">
         <div><h2>Ready to give your space a new look?</h2><p>Talk to Globo Paints about paint products or a professional painting project.</p></div>
-        <a class="btn btn-whatsapp" href="https://wa.me/2348066848435?text=Hello%20Globo%20Paints%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp Us <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-whatsapp" data-magnetic href="https://wa.me/2348066848435?text=Hello%20Globo%20Paints%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">WhatsApp Us <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>

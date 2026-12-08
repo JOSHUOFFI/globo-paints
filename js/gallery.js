@@ -9,6 +9,8 @@
   const nextButton = lightbox ? lightbox.querySelector(".lightbox-next") : null;
   let visibleItems = items.slice();
   let currentIndex = 0;
+  let closeTimer = 0;
+  let lastTrigger = null;
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -24,6 +26,7 @@
   });
 
   const openLightbox = (item) => {
+    lastTrigger = item;
     visibleItems = items.filter((galleryItem) => !galleryItem.classList.contains("hidden"));
     currentIndex = Math.max(0, visibleItems.indexOf(item));
     render();
@@ -31,6 +34,9 @@
 
   const render = () => {
     if (!visibleItems.length) return;
+    window.clearTimeout(closeTimer);
+    lightbox.classList.remove("closing");
+    const wasOpen = lightbox.classList.contains("open");
     const item = visibleItems[currentIndex];
     const source = item.querySelector("img");
     image.src = source.src;
@@ -39,12 +45,18 @@
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("menu-open");
+    if (!wasOpen && closeButton) closeButton.focus();
   };
 
   const closeLightbox = () => {
-    lightbox.classList.remove("open");
+    lightbox.classList.add("closing");
+    if (lastTrigger) lastTrigger.focus();
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("menu-open");
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      lightbox.classList.remove("open", "closing");
+    }, 300);
   };
 
   const move = (direction) => {
