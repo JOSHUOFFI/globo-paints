@@ -1,0 +1,89 @@
+@media (max-width: 1100px) {
+  .main-nav { gap:16px; }
+  .main-nav a { font-size:.86rem; }
+  .product-grid,.catalogue-grid { grid-template-columns:repeat(3,1fr); }
+  .reasons-grid { grid-template-columns:repeat(2,1fr); }
+  .reason:nth-child(2) { border-right:0; }
+  .reason:nth-child(-n+2) { border-bottom:1px solid rgba(255,255,255,.14); }
+  .footer-grid { grid-template-columns:1.4fr repeat(3,1fr); }
+}
+
+@media (max-width: 860px) {
+  .section { padding:72px 0; }
+  .menu-toggle { display:block; z-index:60; }
+  .menu-toggle.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.active span:nth-child(2) { opacity:0; }
+  .menu-toggle.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .main-nav {
+    position:fixed; inset:0 0 0 auto; width:min(82vw,360px); background:var(--white); color:var(--navy);
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:22px;
+    padding:40px; transform:translateX(100%); transition:.25s ease; box-shadow:-20px 0 50px rgba(16,36,58,.14);
+  }
+  .main-nav.open { transform:none; }
+  .main-nav a { font-size:1.1rem; }
+  .nav-cta { color:var(--white); }
+  .hero { min-height:680px; }
+  .hero-content { width:85%; }
+  .hero-proof { display:none; }
+  .two-column { grid-template-columns:1fr; gap:44px; }
+  .image-composition { min-height:480px; }
+  .image-composition .main-image { height:440px; }
+  .service-grid { grid-template-columns:1fr 1fr; }
+  .project-grid { grid-template-columns:1fr 1fr; grid-auto-rows:240px; }
+  .project-card:first-child { grid-row:span 1; }
+  .project-card:nth-child(4) { grid-column:span 1; }
+  .palette-row { height:240px; }
+  .cta-band-inner { min-height:260px; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .catalogue-grid,.product-grid { grid-template-columns:1fr 1fr; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .contact-layout { grid-template-columns:1fr; }
+  .modal-panel { grid-template-columns:1fr; }
+  .modal-panel img { min-height:300px; max-height:380px; }
+}
+
+@media (max-width: 600px) {
+  .container { width:min(calc(100% - 32px),var(--container)); }
+  .nav-wrap { height:72px; }
+  .brand-name strong { font-size:1rem; }
+  .hero { min-height:650px; align-items:flex-end; padding-bottom:70px; }
+  .hero-media::after { background:linear-gradient(0deg, rgba(10,30,48,.95) 0%, rgba(10,30,48,.58) 70%, rgba(10,30,48,.25) 100%); }
+  .hero-content { width:100%; padding-top:0; }
+  .hero h1 { font-size:3.15rem; }
+  .hero-copy { font-size:1rem; }
+  .hero-actions { display:grid; }
+  .hero-actions .btn { width:100%; }
+  .page-hero { min-height:360px; padding-bottom:48px; }
+  .page-hero h1 { font-size:3.1rem; }
+  .section-heading h2,.copy-block h2 { font-size:2.35rem; }
+  .image-composition { min-height:410px; }
+  .image-composition .main-image { width:90%; height:360px; border-radius:4px 50px 4px 4px; }
+  .image-composition .floating-image { height:180px; border-width:7px; }
+  .image-composition .color-chip { width:90px; height:90px; left:-8px; bottom:25px; }
+  .service-grid,.product-grid,.catalogue-grid,.process-grid { grid-template-columns:1fr; }
+  .service-card { min-height:360px; }
+  .reasons-grid { grid-template-columns:1fr; }
+  .reason { border-right:0; border-bottom:1px solid rgba(255,255,255,.14); }
+  .project-grid { grid-template-columns:1fr; grid-auto-rows:280px; }
+  .palette-row { grid-template-columns:1fr 1fr; height:auto; }
+  .palette { height:150px; }
+  .palette:last-child { grid-column:1/-1; }
+  .cta-band-inner { display:block; padding:54px 0; }
+  .cta-band h2 { font-size:2.5rem; }
+  .cta-band .btn { margin-top:20px; }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-bottom { display:grid; gap:8px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .contact-form { padding:24px 18px; }
+  .gallery-grid { columns:1; }
+  .lightbox-prev { left:10px; }
+  .lightbox-next { right:10px; }
+  .modal-content { padding:28px 22px; }
+  .modal-content h2 { font-size:1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { transition-duration:.01ms !important; }
+}
