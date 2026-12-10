@@ -1,0 +1,133 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero.hero-motion-ready::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    right: 12%;
+    top: 17%;
+    width: clamp(90px, 13vw, 190px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 62% 38% 58% 42% / 44% 55% 45% 56%;
+    animation: paint-orbit 12s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .hero.hero-motion-ready::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    right: 17%;
+    top: 24%;
+    width: 14px;
+    height: 14px;
+    border-radius: 70% 30% 66% 34% / 36% 58% 42% 64%;
+    background: var(--orange);
+    opacity: .8;
+    animation: paint-drop 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .brand-loader .brand-mark { animation: loader-pulse 1.2s var(--ease-out) infinite alternate; }
+  @keyframes loader-pulse {
+    from { transform: scale(.92); box-shadow: inset -12px -12px 0 rgba(16,36,58,.12), 0 0 0 0 rgba(244,123,32,.25); }
+    to { transform: scale(1); box-shadow: inset -12px -12px 0 rgba(16,36,58,.12), 0 0 0 18px rgba(244,123,32,0); }
+  }
+
+  .hero-motion-ready .hero-content { animation: hero-content-enter .9s .12s var(--ease-out) both; }
+  .hero-motion-ready .hero-content > .eyebrow { animation: hero-copy-enter .65s .22s var(--ease-out) both; }
+  .hero.hero-motion-ready h1 .hero-word { display: inline-block; animation: hero-copy-enter .72s var(--ease-out) both; }
+  .hero.hero-motion-ready h1 .hero-word:nth-child(1) { animation-delay: .32s; }
+  .hero.hero-motion-ready h1 .hero-word:nth-child(2) { animation-delay: .43s; }
+  .hero.hero-motion-ready h1 .hero-word:nth-child(3) { animation-delay: .54s; }
+  .hero.hero-motion-ready h1 .hero-word:nth-child(4) { animation-delay: .65s; }
+  .hero-motion-ready .hero-copy { animation: hero-copy-enter .7s .48s var(--ease-out) both; }
+  .hero-motion-ready .hero-actions { animation: hero-copy-enter .7s .6s var(--ease-out) both; }
+  .hero-motion-ready .hero-proof { animation: hero-proof-enter .75s .65s var(--ease-out) both; }
+
+  .hero-motion-ready .hero-media img {
+    animation: hero-image-in .95s var(--ease-out) both;
+    clip-path: inset(0 0 0 0 round 0);
+    translate: var(--hero-pointer-x, 0) var(--hero-pointer-y, 0);
+    transition: translate .35s var(--ease-out);
+  }
+
+  @keyframes hero-content-enter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-copy-enter {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-image-in {
+    from { opacity: .65; clip-path: inset(0 0 100% 0); transform: scale(1.055); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+  }
+  @keyframes hero-proof-enter {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes paint-orbit {
+    from { transform: translate3d(0,0,0) rotate(-8deg); border-radius: 62% 38% 58% 42% / 44% 55% 45% 56%; }
+    to { transform: translate3d(-12px,16px,0) rotate(8deg); border-radius: 46% 54% 37% 63% / 58% 38% 62% 42%; }
+  }
+  @keyframes paint-drop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(18px) scale(.8); }
+  }
+
+  body.motion-ready [data-animate] {
+    opacity: 0;
+    transition: opacity .72s var(--ease-out), transform .72s var(--ease-out), clip-path .9s var(--ease-out);
+    transition-delay: var(--motion-delay, 0ms);
+  }
+  body.motion-ready [data-animate="fade-up"] { transform: translateY(24px); }
+  body.motion-ready [data-animate="image-reveal"] { clip-path: inset(0 0 0 100%); }
+  body.motion-ready [data-animate].motion-visible { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+  .magnetic { translate: var(--mag-x, 0px) var(--mag-y, 0px); transition: translate .24s var(--ease-out), background .25s ease, box-shadow .25s ease; }
+  .product-card .product-body, .service-card-content { transition: transform .35s var(--ease-out); }
+  .product-card:hover .product-body { transform: translateY(-2px); }
+  .service-card .text-link { transition: transform .25s var(--ease-out), color .25s ease; }
+  .service-card:hover .text-link { transform: translateX(4px); }
+  .gallery-item img { transition: transform .65s var(--ease-out), filter .45s ease; }
+  .gallery-item:hover img { filter: saturate(1.08); }
+  .lightbox-close, .lightbox-prev, .lightbox-next { transition: transform .25s var(--ease-out), background .25s ease; }
+  .lightbox-close:hover, .lightbox-prev:hover { transform: translateX(-3px); background: rgba(244,123,32,.85); }
+  .lightbox-next:hover { transform: translateX(3px); background: rgba(244,123,32,.85); }
+
+  .palette-preview { transition: background-color .65s var(--ease-out); }
+  .palette-preview::before { transition: transform .65s var(--ease-out), background-color .65s var(--ease-out); }
+  .palette-preview::after { transition: transform .8s var(--ease-out), background-color .65s var(--ease-out); }
+  .palette:hover, .palette:focus-visible { transform: translateY(-4px); }
+  .palette { transition: transform .25s var(--ease-out), box-shadow .25s ease; }
+  .palette[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--navy); }
+
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { box-shadow: 0 0 0 4px rgba(244,123,32,.12); }
+
+  ::view-transition-old(root) { animation: page-transition-out .2s ease both; }
+  ::view-transition-new(root) { animation: page-transition-in .28s var(--ease-out) both; }
+  @keyframes page-transition-out { to { opacity: .86; } }
+  @keyframes page-transition-in { from { opacity: .86; } to { opacity: 1; } }
+}
+
+@view-transition { navigation: auto; }
+
+@media (max-width: 860px) {
+  .hero.hero-motion-ready::before { right: 7%; top: 12%; }
+  .hero.hero-motion-ready::after { right: 13%; top: 20%; }
+}
+
+@media (max-width: 600px) {
+  body.motion-ready [data-animate] { transition-duration: .45s; }
+  .hero.hero-motion-ready::before { width: 78px; right: 8%; top: 14%; }
+  .hero.hero-motion-ready::after { right: 19%; top: 19%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero-motion-ready::before, .hero.hero-motion-ready::after { display: none; }
+  .brand-loader .brand-mark { animation: none; }
+  .magnetic { translate: none !important; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

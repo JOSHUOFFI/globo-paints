@@ -51,6 +51,14 @@
       "Enquiry Type: " + form.elements.enquiryType.value + "\n\n" +
       "Message:\n" + form.elements.message.value.trim();
 
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalLabel = submitButton.textContent;
+    submitButton.textContent = "Opening WhatsApp...";
+    submitButton.disabled = true;
     window.open("https://wa.me/2348066848435?text=" + encodeURIComponent(text), "_blank", "noopener");
+    window.setTimeout(() => {
+      submitButton.textContent = originalLabel;
+      submitButton.disabled = false;
+    }, 1200);
   });
 })();
